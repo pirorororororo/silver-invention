@@ -1,0 +1,1223 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勉強用ToDoリスト</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 12px;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  color: #333;
+  min-height: 100vh;
+  transition: background 1.5s ease;
+}
+
+/* 時間帯ごとの背景 */
+body.morning {
+  background: linear-gradient(135deg, #ffe0d2, #fce9e9, #fff0d8);
+}
+
+body.daytime {
+  background: linear-gradient(135deg, #c9edff, #e5f6ff, #d8f1ff);
+}
+
+body.evening {
+  background: linear-gradient(135deg, #ffd6bd, #ead8f5, #d9dafa);
+}
+
+body.night {
+  background: linear-gradient(135deg, #182b50, #253c69, #394b79);
+}
+
+/* 夜は文字色を少し明るくする */
+body.night {
+  color: #edf2ff;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: #267da8;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+body.night h1 {
+  color: #e4edff;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 18px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.09);
+  color: #333;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 13px;
+  color: #287da5;
+}
+
+.score {
+  text-align: center;
+  font-size: 38px;
+  font-weight: bold;
+  color: #2785b2;
+}
+
+.score-label {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.university-level {
+  text-align: center;
+  margin-top: 8px;
+  font-weight: bold;
+  color: #287da5;
+}
+
+.note {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+input, select, button {
+  font-size: 14px;
+  padding: 10px;
+  border: 1px solid #cbdce5;
+  border-radius: 7px;
+}
+
+input {
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: #55a9d2;
+  color: white;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #368db9;
+}
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.task-form input[type="text"] {
+  flex: 1;
+  width: 100%;
+}
+
+.task-form input[type="date"] {
+  flex: 1;
+}
+
+.task-form select {
+  flex: 1;
+  min-width: 110px;
+  background: white;
+}
+
+.task-form button {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e8eef1;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-name {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.task-details {
+  font-size: 12px;
+  color: #66808d;
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.completed .task-name {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.completed .task-details {
+  color: #aaa;
+}
+
+.delete-button {
+  background: #e98b8b;
+  padding: 6px 9px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.delete-button:hover {
+  background: #d66b6b;
+}
+
+.empty-message {
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.university-form {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.university-form input:first-child {
+  flex: 2;
+}
+
+.university-form input:nth-child(2) {
+  flex: 1;
+  width: 90px;
+}
+
+.university-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.university-item:last-child {
+  border-bottom: none;
+}
+
+.university-item button {
+  background: #e98b8b;
+  font-size: 12px;
+  padding: 6px 9px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.calendar-header button {
+  padding: 7px 12px;
+}
+
+#calendar-title {
+  font-weight: bold;
+  color: #287da5;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 11px;
+  padding: 5px 0;
+  color: #66808d;
+  font-weight: bold;
+}
+
+.calendar-day {
+  min-height: 65px;
+  padding: 4px;
+  border: 1px solid #e4edf2;
+  border-radius: 5px;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.calendar-day.other-month {
+  background: #f7f9fa;
+  color: #bbb;
+}
+
+.calendar-day.today {
+  background: #fff8d9;
+  border: 1px solid #e8ca62;
+}
+
+.calendar-task {
+  display: block;
+  margin-top: 3px;
+  padding: 2px 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+}
+
+.calendar-task.assignment {
+  background: #d8efff;
+}
+
+.calendar-task.study {
+  background: #dff5df;
+}
+
+.calendar-more {
+  font-size: 9px;
+  color: #777;
+  margin-top: 2px;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-color {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 12px 7px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+  .calendar-day {
+    min-height: 55px;
+    padding: 2px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>勉強用ToDoリスト</h1>
+
+<div class="card">
+  <div class="score-label">現在の偏差値</div>
+  <div class="score" id="score">50.00</div>
+  <div class="university-level" id="university-level"></div>
+  <p class="note">
+    ※偏差値は学習の達成度を表すゲーム的な目安です。
+    実際の学力や大学の合格可能性を示すものではありません。
+    大学の難易度は学部や入試方式によって異なります。
+  </p>
+</div>
+
+<div class="card">
+  <h2>目標大学</h2>
+  <div class="university-form">
+    <input type="text" id="university-name" placeholder="大学名">
+    <input type="number" id="university-score" placeholder="偏差値" min="0" max="100" step="0.1">
+    <button onclick="addUniversity()">登録</button>
+  </div>
+  <div id="university-list"></div>
+</div>
+
+<div class="card">
+  <h2>課題</h2>
+  <div class="task-form">
+    <input type="text" id="assignment-input" placeholder="やることを入力">
+    <input type="date" id="assignment-date" aria-label="課題の期限">
+    <select id="assignment-duration" aria-label="課題の所要時間">
+      <option value="" selected disabled>所要時間</option>
+      <option value="small">小</option>
+      <option value="medium">中</option>
+      <option value="large">大</option>
+    </select>
+    <button onclick="addTodo('assignment')">追加</button>
+  </div>
+  <ul class="task-list" id="assignment-list"></ul>
+</div>
+
+<div class="card">
+  <h2>自学</h2>
+  <div class="task-form">
+    <input type="text" id="study-input" placeholder="やることを入力">
+    <input type="date" id="study-date" aria-label="自学の期限">
+    <select id="study-duration" aria-label="自学の所要時間">
+      <option value="" selected disabled>所要時間</option>
+      <option value="small">小</option>
+      <option value="medium">中</option>
+      <option value="large">大</option>
+    </select>
+    <button onclick="addTodo('study')">追加</button>
+  </div>
+  <ul class="task-list" id="study-list"></ul>
+</div>
+
+<div class="card">
+  <h2>カレンダー</h2>
+  <div class="calendar-header">
+    <button onclick="changeMonth(-1)">前月</button>
+    <span id="calendar-title"></span>
+    <button onclick="changeMonth(1)">次月</button>
+  </div>
+  <div class="calendar" id="calendar"></div>
+  <div class="legend">
+    <span><i class="legend-color" style="background:#d8efff"></i>課題</span>
+    <span><i class="legend-color" style="background:#dff5df"></i>自学</span>
+    <span><i class="legend-color" style="background:#fff8d9"></i>今日</span>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+// ===================================
+// 時間帯によって背景を切り替える
+// ===================================
+
+function changeBackgroundByTime() {
+  const hour = new Date().getHours();
+
+  // いったんすべての時間帯クラスを削除
+  document.body.classList.remove(
+    "morning",
+    "daytime",
+    "evening",
+    "night"
+  );
+
+  // 時間に合わせて背景を設定
+  if (hour >= 6 && hour < 10) {
+    document.body.classList.add("morning");
+  } else if (hour >= 10 && hour < 15) {
+    document.body.classList.add("daytime");
+  } else if (hour >= 15 && hour < 18) {
+    document.body.classList.add("evening");
+  } else {
+    document.body.classList.add("night");
+  }
+}
+
+// 最初に背景を設定
+changeBackgroundByTime();
+
+// 1分ごとに時間を確認して背景を更新
+setInterval(changeBackgroundByTime, 60 * 1000);
+
+
+// ===================================
+// 偏差値の設定
+// ===================================
+
+const SCORE_GAINS = {
+  assignment: {
+    small: 0.05,
+    medium: 0.15,
+    large: 0.30
+  },
+  study: {
+    small: 0.15,
+    medium: 0.40,
+    large: 0.75
+  }
+};
+
+const DURATION_LABELS = {
+  small: "小",
+  medium: "中",
+  large: "大"
+};
+
+let todos = [];
+let score = 50;
+let universities = [];
+
+let calendarDate = new Date();
+calendarDate = new Date(
+  calendarDate.getFullYear(),
+  calendarDate.getMonth(),
+  1
+);
+
+
+// ===================================
+// 所要時間の選択欄
+// ===================================
+
+function setupDurationSelect(select) {
+  const originalOptions = [
+    { value: "small", label: "小" },
+    { value: "medium", label: "中" },
+    { value: "large", label: "大" }
+  ];
+
+  // 選択欄を開いたとき
+  select.addEventListener("focus", () => {
+    originalOptions.forEach(option => {
+      const element = select.querySelector(
+        `option[value="${option.value}"]`
+      );
+
+      if (element) {
+        element.textContent = option.label;
+      }
+    });
+  });
+
+  // 小・中・大を選択したとき
+  select.addEventListener("change", () => {
+    const selected = select.value;
+    const option = select.querySelector(
+      `option[value="${selected}"]`
+    );
+
+    if (option && selected) {
+      option.textContent =
+        "所要時間：" + DURATION_LABELS[selected];
+    }
+  });
+
+  // 選択欄から離れたとき
+  select.addEventListener("blur", () => {
+    const selected = select.value;
+    const option = select.querySelector(
+      `option[value="${selected}"]`
+    );
+
+    if (option && selected) {
+      option.textContent =
+        "所要時間：" + DURATION_LABELS[selected];
+    }
+  });
+}
+
+setupDurationSelect(
+  document.getElementById("assignment-duration")
+);
+
+setupDurationSelect(
+  document.getElementById("study-duration")
+);
+
+
+// ===================================
+// 日付の処理
+// ===================================
+
+function getTodayString() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function dateFromString(value) {
+  if (!value) return null;
+
+  const parts = value.split("-").map(Number);
+
+  return new Date(
+    parts[0],
+    parts[1] - 1,
+    parts[2]
+  );
+}
+
+
+// ===================================
+// データの読み込み・保存
+// ===================================
+
+function loadData() {
+  try {
+    const savedTodos = localStorage.getItem("myTodos");
+
+    if (savedTodos) {
+      const parsed = JSON.parse(savedTodos);
+
+      if (Array.isArray(parsed)) {
+        todos = parsed.map(todo => ({
+          ...todo,
+          type: todo.type === "study" ? "study" : "assignment",
+          date: todo.date || "",
+          duration: todo.duration || todo.difficulty || "medium",
+          scoreCounted:
+            typeof todo.scoreCounted === "boolean"
+              ? todo.scoreCounted
+              : Boolean(todo.completed)
+        }));
+      }
+    }
+  } catch (error) {
+    todos = [];
+  }
+
+  try {
+    const savedScore = localStorage.getItem("myTodoScore");
+
+    if (savedScore !== null) {
+      const value = Number(savedScore);
+
+      if (Number.isFinite(value)) {
+        score = Math.max(0, Math.min(100, value));
+      }
+    }
+  } catch (error) {
+    score = 50;
+  }
+
+  try {
+    const savedUniversities =
+      localStorage.getItem("myUniversities");
+
+    if (savedUniversities) {
+      const parsed = JSON.parse(savedUniversities);
+
+      if (Array.isArray(parsed)) {
+        universities = parsed;
+      }
+    }
+  } catch (error) {
+    universities = [];
+  }
+
+  applyScoreDecay();
+}
+
+function saveTodos() {
+  try {
+    localStorage.setItem("myTodos", JSON.stringify(todos));
+  } catch (error) {
+    console.log("ToDoの保存ができませんでした。");
+  }
+}
+
+function saveScore() {
+  try {
+    localStorage.setItem("myTodoScore", String(score));
+  } catch (error) {
+    console.log("偏差値の保存ができませんでした。");
+  }
+}
+
+function saveUniversities() {
+  try {
+    localStorage.setItem(
+      "myUniversities",
+      JSON.stringify(universities)
+    );
+  } catch (error) {
+    console.log("大学情報の保存ができませんでした。");
+  }
+}
+
+
+// ===================================
+// 偏差値の減少
+// ===================================
+
+function applyScoreDecay() {
+  const today = getTodayString();
+
+  try {
+    const lastDate =
+      localStorage.getItem("lastCompletedDate");
+
+    if (!lastDate) return;
+
+    const last = dateFromString(lastDate);
+    const current = dateFromString(today);
+
+    if (!last || !current) return;
+
+    const days = Math.floor(
+      (current - last) / (1000 * 60 * 60 * 24)
+    );
+
+    const alreadyDecayed = Number(
+      localStorage.getItem("decayedDays") || 0
+    );
+
+    const daysToDecay = Math.max(0, days - 2);
+    const newDays = Math.max(
+      0,
+      daysToDecay - alreadyDecayed
+    );
+
+    if (newDays > 0) {
+      score = Math.max(0, score - newDays);
+
+      localStorage.setItem(
+        "decayedDays",
+        String(daysToDecay)
+      );
+
+      saveScore();
+    }
+  } catch (error) {
+    console.log("偏差値の調整ができませんでした。");
+  }
+}
+
+
+// ===================================
+// 偏差値の表示
+// ===================================
+
+function updateScoreDisplay() {
+  document.getElementById("score").textContent =
+    score.toFixed(2);
+
+  showUniversityLevel();
+  showCustomUniversities();
+}
+
+function showUniversityLevel() {
+  let level = "";
+
+  if (score < 45) {
+    level = "大東亜帝国";
+  } else if (score < 50) {
+    level = "日東駒専";
+  } else if (score < 55) {
+    level = "成成明学";
+  } else if (score < 60) {
+    level = "GMARCH";
+  } else if (score < 65) {
+    level = "早慶上理";
+  } else {
+    level = "難関国公立大学";
+  }
+
+  document.getElementById("university-level").textContent =
+    "あなたのレベルの大学：" + level;
+}
+
+
+// ===================================
+// 目標大学
+// ===================================
+
+function addUniversity() {
+  const nameInput =
+    document.getElementById("university-name");
+
+  const scoreInput =
+    document.getElementById("university-score");
+
+  const name = nameInput.value.trim();
+  const universityScore = Number(scoreInput.value);
+
+  if (!name) {
+    alert("大学名を入力してください。");
+    return;
+  }
+
+  if (
+    scoreInput.value === "" ||
+    !Number.isFinite(universityScore) ||
+    universityScore < 0 ||
+    universityScore > 100
+  ) {
+    alert("偏差値を0から100の範囲で入力してください。");
+    return;
+  }
+
+  universities.push({
+    id: Date.now() + Math.random(),
+    name: name,
+    score: universityScore
+  });
+
+  saveUniversities();
+  showCustomUniversities();
+
+  nameInput.value = "";
+  scoreInput.value = "";
+}
+
+function showCustomUniversities() {
+  const list = document.getElementById("university-list");
+  list.replaceChildren();
+
+  universities.forEach((university, index) => {
+    const item = document.createElement("div");
+    item.className = "university-item";
+
+    const text = document.createElement("span");
+    const difference = university.score - score;
+
+    text.textContent =
+      `${university.name}（偏差値 ${university.score}）`;
+
+    if (difference > 0) {
+      text.textContent +=
+        ` / あと ${difference.toFixed(2)}`;
+    } else {
+      text.textContent += " / 達成！";
+    }
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "削除";
+
+    deleteButton.onclick = () => {
+      universities.splice(index, 1);
+      saveUniversities();
+      showCustomUniversities();
+    };
+
+    item.append(text, deleteButton);
+    list.appendChild(item);
+  });
+}
+
+
+// ===================================
+// ToDoの追加
+// ===================================
+
+function addTodo(type) {
+  const input =
+    document.getElementById(type + "-input");
+
+  const dateInput =
+    document.getElementById(type + "-date");
+
+  const durationInput =
+    document.getElementById(type + "-duration");
+
+  const title = input.value.trim();
+  const date = dateInput.value;
+  const duration = durationInput.value;
+
+  if (!title) {
+    alert("やることを入力してください。");
+    input.focus();
+    return;
+  }
+
+  if (!duration) {
+    alert("所要時間を選択してください。");
+    durationInput.focus();
+    return;
+  }
+
+  todos.push({
+    id: Date.now() + Math.random(),
+    title: title,
+    type: type,
+    date: date,
+    duration: duration,
+    completed: false,
+    scoreCounted: false
+  });
+
+  saveTodos();
+  renderTodos();
+  showCalendar();
+
+  input.value = "";
+  dateInput.value = "";
+
+  durationInput.value = "";
+  durationInput.options[0].textContent = "所要時間";
+
+  ["small", "medium", "large"].forEach(value => {
+    const option = durationInput.querySelector(
+      `option[value="${value}"]`
+    );
+
+    if (option) {
+      option.textContent = DURATION_LABELS[value];
+    }
+  });
+
+  input.focus();
+}
+
+
+// ===================================
+// ToDoの並び替え
+// ===================================
+
+function sortTodos() {
+  todos.sort((a, b) => {
+    if (!a.date && !b.date) return 0;
+    if (!a.date) return 1;
+    if (!b.date) return -1;
+
+    return a.date.localeCompare(b.date);
+  });
+}
+
+
+// ===================================
+// ToDoの表示
+// ===================================
+
+function renderTodos() {
+  sortTodos();
+
+  const assignmentList =
+    document.getElementById("assignment-list");
+
+  const studyList =
+    document.getElementById("study-list");
+
+  assignmentList.replaceChildren();
+  studyList.replaceChildren();
+
+  const assignments = todos.filter(
+    todo => todo.type === "assignment"
+  );
+
+  const studies = todos.filter(
+    todo => todo.type === "study"
+  );
+
+  renderTaskList(assignments, assignmentList);
+  renderTaskList(studies, studyList);
+}
+
+function renderTaskList(taskArray, listElement) {
+  if (taskArray.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "empty-message";
+    empty.textContent = "タスクはありません。";
+
+    listElement.appendChild(empty);
+    return;
+  }
+
+  taskArray.forEach(todo => {
+    const item = document.createElement("li");
+    item.className = "task-item";
+
+    if (todo.completed) {
+      item.classList.add("completed");
+    }
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = todo.completed;
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        const answer =
+          confirm("このタスクを完了にしますか？");
+
+        if (answer) {
+          completeTodo(todo.id);
+        } else {
+          checkbox.checked = false;
+        }
+      } else {
+        todo.completed = false;
+        saveTodos();
+        renderTodos();
+        showCalendar();
+      }
+    });
+
+    const content = document.createElement("div");
+    content.className = "task-content";
+
+    const name = document.createElement("div");
+    name.className = "task-name";
+    name.textContent = todo.title;
+
+    const details = document.createElement("div");
+    details.className = "task-details";
+
+    if (todo.date) {
+      const date = document.createElement("span");
+      date.textContent = "期限：" + todo.date;
+      details.appendChild(date);
+    }
+
+    if (
+      todo.duration &&
+      DURATION_LABELS[todo.duration]
+    ) {
+      const duration = document.createElement("span");
+
+      duration.textContent =
+        "所要時間：" + DURATION_LABELS[todo.duration];
+
+      details.appendChild(duration);
+    }
+
+    content.append(name, details);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "削除";
+
+    deleteButton.onclick = () => {
+      const answer =
+        confirm("本当にこのタスクを削除しますか？");
+
+      if (answer) {
+        todos = todos.filter(
+          item => item.id !== todo.id
+        );
+
+        saveTodos();
+        renderTodos();
+        showCalendar();
+      }
+    };
+
+    item.append(checkbox, content, deleteButton);
+    listElement.appendChild(item);
+  });
+}
+
+
+// ===================================
+// ToDoの完了
+// ===================================
+
+function completeTodo(id) {
+  const todo = todos.find(item => item.id === id);
+
+  if (!todo) return;
+
+  todo.completed = true;
+
+  if (!todo.scoreCounted) {
+    const gain =
+      SCORE_GAINS[todo.type][todo.duration] || 0;
+
+    score = Math.min(100, score + gain);
+    todo.scoreCounted = true;
+
+    try {
+      localStorage.setItem(
+        "lastCompletedDate",
+        getTodayString()
+      );
+
+      localStorage.setItem("decayedDays", "0");
+    } catch (error) {
+      console.log("完了日の保存ができませんでした。");
+    }
+
+    saveScore();
+  }
+
+  saveTodos();
+  updateScoreDisplay();
+  renderTodos();
+  showCalendar();
+}
+
+
+// ===================================
+// カレンダー
+// ===================================
+
+function changeMonth(amount) {
+  calendarDate.setMonth(
+    calendarDate.getMonth() + amount
+  );
+
+  showCalendar();
+}
+
+function showCalendar() {
+  const calendar = document.getElementById("calendar");
+  calendar.replaceChildren();
+
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  document.getElementById("calendar-title").textContent =
+    `${year}年 ${month + 1}月`;
+
+  const weekdays = [
+    "日", "月", "火", "水", "木", "金", "土"
+  ];
+
+  weekdays.forEach(day => {
+    const cell = document.createElement("div");
+    cell.className = "calendar-weekday";
+    cell.textContent = day;
+
+    calendar.appendChild(cell);
+  });
+
+  const firstDay = new Date(year, month, 1);
+  const startDay = firstDay.getDay();
+
+  const today = getTodayString();
+
+  const firstCalendarDate =
+    new Date(year, month, 1 - startDay);
+
+  for (let i = 0; i < 42; i++) {
+    const date = new Date(firstCalendarDate);
+
+    date.setDate(
+      firstCalendarDate.getDate() + i
+    );
+
+    const dateString =
+      `${date.getFullYear()}-` +
+      `${String(date.getMonth() + 1).padStart(2, "0")}-` +
+      `${String(date.getDate()).padStart(2, "0")}`;
+
+    const cell = document.createElement("div");
+    cell.className = "calendar-day";
+
+    if (date.getMonth() !== month) {
+      cell.classList.add("other-month");
+    }
+
+    if (dateString === today) {
+      cell.classList.add("today");
+    }
+
+    const number = document.createElement("div");
+    number.textContent = date.getDate();
+
+    cell.appendChild(number);
+
+    const dayTodos = todos.filter(
+      todo => todo.date === dateString
+    );
+
+    dayTodos.slice(0, 2).forEach(todo => {
+      const task = document.createElement("span");
+
+      task.className =
+        "calendar-task " +
+        (todo.type === "study"
+          ? "study"
+          : "assignment");
+
+      task.textContent = todo.title;
+      cell.appendChild(task);
+    });
+
+    if (dayTodos.length > 2) {
+      const more = document.createElement("div");
+      more.className = "calendar-more";
+
+      more.textContent =
+        `ほか ${dayTodos.length - 2} 件`;
+
+      cell.appendChild(more);
+    }
+
+    calendar.appendChild(cell);
+  }
+}
+
+
+// ===================================
+// Enterキーで追加
+// ===================================
+
+["assignment", "study"].forEach(type => {
+  const input =
+    document.getElementById(type + "-input");
+
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      addTodo(type);
+    }
+  });
+});
+
+
+// ===================================
+// アプリの起動
+// ===================================
+
+loadData();
+updateScoreDisplay();
+renderTodos();
+showCalendar();
+
+</script>
+</body>
+</html>
